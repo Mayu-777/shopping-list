@@ -1,0 +1,29 @@
+.tab-container {
+    display: flex;
+    gap: 4px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 20px;
+    flex: 1;
+    border: 1px solid #E8F0EB;
+    background-color: #E8F0EB;
+    border-radius: 8px;
+    color: #52675B;
+    letter-spacing: .5px;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.is-active {
+    color: #fff;
+    border: 1px solid #4CAF80;
+    background-color: #4CAF80;
+}
+
+.calendar {
+    margin-right: 3px;
+}
