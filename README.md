@@ -1,66 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛒 買い物リストアプリ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+LaravelとVue 3を使用して開発した、日付別に買い物を管理できるWebアプリケーションです。
 
-## About Laravel
+買い物する商品を登録し、予定日ごとに一覧表示できます。商品の編集・削除や、購入済み状態の管理にも対応しています。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 主な機能
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **商品登録**：商品名と買い物予定日を指定して登録
+- **日付別表示**：今日・明日・明後日の3つのタブで商品を切り替え
+- **完了状態の管理**：チェックボックスで購入済み・未購入を切り替え、状態をデータベースに保存
+- **商品編集**：登録済みの商品名や買い物予定日を変更
+- **商品削除**：不要になった商品を削除
+- **完了件数の表示**：登録商品の購入済み件数を表示
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 使用技術
 
-## Learning Laravel
+| 分類 | 技術 |
+| --- | --- |
+| バックエンド | PHP 8.2 / Laravel 12 |
+| フロントエンド | JavaScript / Vue 3 |
+| マークアップ | HTML / Blade |
+| スタイル | SCSS / CSS |
+| データベース | SQLite |
+| ビルドツール | Vite |
+| アイコン | lucide-vue-next |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 画面・操作
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. 今日・明日・明後日のタブから買い物予定日を選択
+2. 商品名を入力して追加ボタンを押すと商品が登録される
+3. チェックボックスを操作すると購入済み状態が更新される
+4. 編集ボタンから商品情報を変更できる
+5. 削除ボタンから商品を削除できる
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 工夫した点・学習したこと
 
-## Laravel Sponsors
+- Laravelのルーティング、コントローラー、モデルを使用したデータ管理
+- LaravelのAPIとVue 3を連携した非同期通信
+- Vue 3の`ref`や`watch`を使用した状態管理と画面更新
+- データベースへの登録・更新・削除処理の実装
+- Bladeを使用した編集画面の作成
+- SCSSによる画面レイアウトとデザインの調整
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 環境構築・起動方法
 
-### Premium Partners
+### 1. リポジトリをクローン
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+git clone https://github.com/Mayu-777/shopping-list.git
+cd shopping-list
+```
 
-## Contributing
+### 2. PHP依存パッケージをインストール
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3. 環境設定ファイルを作成
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+`.env`を開き、データベース接続情報などを環境に合わせて設定してください。
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. アプリケーションキーを生成
 
-## License
+```bash
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. データベースを作成・マイグレーション
+
+設定したデータベースを用意したうえで、以下を実行します。
+
+```bash
+php artisan migrate
+```
+
+### 6. フロントエンドの依存パッケージをインストール
+
+```bash
+npm install
+```
+
+### 7. アプリケーションを起動
+
+以下のコマンドをそれぞれ実行します。
+
+```bash
+php artisan serve
+```
+
+```bash
+npm run dev
+```
+
+ブラウザで `http://127.0.0.1:8000` にアクセスするとアプリケーションを確認できます。
+
+---
+
+## 開発目的
+
+LaravelとVue 3を組み合わせたWebアプリケーションの開発を通して、バックエンドとフロントエンドの連携、データベース操作、非同期通信などの理解を深めることを目的として制作しました。
